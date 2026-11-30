@@ -49,6 +49,12 @@ services:
     container_name: demo-api
     command: uvicorn api.main:app --host 0.0.0.0 --port 8000
     environment:
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      ASSISTANT_PROVIDER: ${ASSISTANT_PROVIDER:-yandex}
+      YANDEX_API_KEY: ${YANDEX_API_KEY:-}
+      YANDEX_FOLDER_ID: ${YANDEX_FOLDER_ID:-}
+      YANDEX_MODEL: ${YANDEX_MODEL:-aliceai-llm-flash}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-flash}
       PYTHONPATH: /app/src
       TZ: Europe/Moscow
       DATABASE_URL: postgresql+psycopg://user:pass@postgres:5432/irrbb
@@ -57,7 +63,7 @@ services:
     volumes:
       - ./src:/app/src
     ports:
-      - "8000:8000"
+      - "${DEMO_API_PORT:-8000}:8000"
     depends_on:
       postgres:
         condition: service_healthy

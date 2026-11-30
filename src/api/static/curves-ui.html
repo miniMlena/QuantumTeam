@@ -1,7 +1,30 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IRRBB — кривые</title><link rel="stylesheet" href="/curves-ui.css"></head><body><main>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IRRBB — кривые</title><link rel="stylesheet" href="/curves-ui.css"><link rel="stylesheet" href="/assistant-drawer.css"></head><body><main>
 <header><h1>Кривые доходности и стресс-сценарии</h1><a href="/">Исходный интерфейс и риск портфеля</a></header>
 <section><h2>Источник данных</h2><div class="controls"><label>Торговая дата<input id="date" type="date"></label><label><input id="refresh" type="checkbox"> Принудительно запросить MOEX</label><button id="calculate">Построить кривые</button><button id="latest">Последний снимок из БД</button></div><div class="controls"><label>История снимков<select id="history"></select></label><button id="open">Открыть снимок</button><button id="rebuild">Пересчитать выбранный снимок</button></div><div class="controls"><label>Импорт CSV (ставки в долях)<input id="file" type="file" accept=".csv,text/csv"></label><button id="import">Импортировать CSV</button></div><p class="muted">CSV: tenor_years,rate или экспорт moex.csv. Импорт — просмотр и стресс-тест без сохранения в БД.</p><p id="status" role="status"></p><p id="source"></p></section>
 <section><h2>Сравнение кривых</h2><div id="choices" class="controls"></div><div id="chart"></div><p id="hover" class="muted"></p><div id="downloads" class="controls"></div><div class="scroll"><table id="points"></table></div></section>
 <section><h2>Исходные параметры MOEX</h2><p id="param-note" class="muted"></p><table id="params"></table></section>
 <section><h2>Создать стресс-сценарий</h2><form id="scenario-form"><div class="controls"><label>Код<input id="code" required pattern="[a-zA-Z][a-zA-Z0-9_]{0,39}" placeholder="my_stress"></label><label>Название<input id="name" required maxlength="100"></label></div><p>Задайте опорные сроки в годах и сдвиги в базисных пунктах. Между ними используется линейная интерполяция.</p><div id="shifts"></div><div class="controls"><button type="button" id="add">Добавить точку</button><button type="submit">Создать и пересчитать</button></div></form></section>
-</main><script src="/curves-ui.js"></script></body></html>
+</main><button id="assistant-toggle" type="button" aria-haspopup="dialog" aria-controls="assistant-dialog">ИИ-помощник</button>    <dialog id="assistant-dialog" class="assistant-panel" aria-labelledby="assistant-title">
+      <div class="assistant-heading">
+        <div><h2 id="assistant-title">Помощник по кривым</h2>
+          <p class="muted">Объясняет выбранные данные MOEX и стресс-сценарии. Только модуль кривых.</p></div>
+        <div class="assistant-toolbar"><button id="assistant-clear" type="button">Очистить</button><button id="assistant-close" type="button" aria-label="Закрыть чат">Закрыть</button></div>
+      </div>
+      <p id="assistant-context" class="assistant-context">Откройте снимок из базы данных.</p>
+      <label class="assistant-scenario-label">Сценарий для вопроса<select id="assistant-scenario"></select></label>
+      <div class="assistant-examples" aria-label="Примеры вопросов">
+        <button type="button" data-curve-question="Как изменилась ставка на тридцать лет?">Ставка на 30 лет</button>
+        <button type="button" data-curve-question="Объясни выбранный сценарий кривой.">Объяснить сценарий</button>
+        <button type="button" data-curve-question="Что означают поля CSV кривых?">Что находится в CSV?</button>
+      </div>
+      <div id="assistant-messages" class="assistant-messages" role="log" aria-label="Переписка с помощником" aria-live="polite">
+        <p class="muted assistant-welcome">Выберите сценарии на графике и задайте вопрос. Ответы привязаны к дате снимка, а не к сегодняшнему рынку.</p>
+      </div>
+      <form id="assistant-form">
+        <label for="assistant-question">Ваш вопрос о кривых</label>
+        <textarea id="assistant-question" rows="3" minlength="3" maxlength="2000" required placeholder="Например: чем стрессовая кривая отличается от базовой?"></textarea>
+        <div class="assistant-actions"><span id="assistant-state" role="status"></span><button id="assistant-send" type="submit" disabled>Спросить</button></div>
+      </form>
+    </dialog>
+
+<script src="/curves-ui.js"></script><script src="/assistant.js"></script></body></html>

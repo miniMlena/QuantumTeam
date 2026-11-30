@@ -11,6 +11,7 @@ from api.routers import (
     scenarios,
     exports,
     curve_ui,
+    assistant,
 )
 
 
@@ -36,6 +37,7 @@ app.include_router(portfolio.router, prefix="/api/v1")
 app.include_router(results.router, prefix="/api/v1")
 app.include_router(exports.router, prefix="/api/v1")
 app.include_router(curve_ui.router, prefix="/api/v1")
+app.include_router(assistant.router, prefix="/api/v1")
 
 # Подключается последним: иначе перехватит пути API
 app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")

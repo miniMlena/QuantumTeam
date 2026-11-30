@@ -112,3 +112,20 @@ th { color: var(--text-secondary); font-size: 13px; font-weight: 600; }
 .stats strong { font-size: 26px; font-variant-numeric: tabular-nums; }
 .note { margin-top: 12px; font-size: 13px; }
 .worst td { font-weight: 600; }
+
+.assistant-panel { border: 1px solid var(--series-1); }
+.assistant-heading, .assistant-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.assistant-heading { align-items: start; flex-wrap: wrap; }
+.assistant-context { padding: 10px 12px; background: var(--surface-0); border-radius: 6px; font-size: 13px; }
+.assistant-examples { display: flex; flex-wrap: wrap; gap: 8px; }
+.assistant-examples button { font-size: 12px; min-height: 32px; }
+.assistant-messages { max-height: 440px; overflow-y: auto; margin: 16px 0; }
+.assistant-message { padding: 12px; margin-bottom: 10px; background: var(--surface-0); border-radius: 8px; overflow-wrap: anywhere; }
+.assistant-message p { margin: 6px 0; white-space: pre-wrap; }
+.assistant-message small { color: var(--text-secondary); }
+.assistant-user { border-left: 3px solid var(--series-1); }
+.assistant-error { border-left: 3px solid var(--critical); }
+.assistant-evidence { border-top: 1px solid var(--grid); padding-top: 8px; font-variant-numeric: tabular-nums; }
+#assistant-question { display: block; width: 100%; margin: 6px 0 10px; padding: 10px; resize: vertical; border: 1px solid var(--text-secondary); border-radius: 6px; background: var(--surface-0); color: var(--text-primary); font: inherit; }
+#assistant-question:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+#assistant-state { color: var(--text-secondary); font-size: 13px; }

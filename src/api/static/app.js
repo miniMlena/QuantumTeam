@@ -215,6 +215,7 @@ async function loadResults() {
 }
 
 async function showScenario() {
+  document.dispatchEvent(new Event("curve-context-changed"));
   const select = el("scenario");
   if (!snapshot || !select.value) return;
   const current = ++requestId;
@@ -277,6 +278,7 @@ async function loadLatest() {
   } catch (error) {
     if (error.status !== 404) throw error;
     snapshot = null;
+    document.dispatchEvent(new Event("curve-context-changed"));
     el("snapshot").textContent = "Кривых пока нет";
     const hint = document.createElement("p");
     hint.textContent = "Нажмите «Рассчитать MOEX», чтобы загрузить кривую";

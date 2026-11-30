@@ -35,6 +35,28 @@
       <div id="tooltip" class="tooltip" hidden></div>
     </section>
 
+    <section class="assistant-panel" aria-labelledby="assistant-title">
+      <div class="assistant-heading">
+        <div><h2 id="assistant-title">Помощник по кривым</h2>
+          <p class="muted">Объясняет выбранные данные MOEX и стресс-сценарии. Только модуль кривых.</p></div>
+        <button id="assistant-clear" type="button">Очистить</button>
+      </div>
+      <p id="assistant-context" class="assistant-context">Сначала загрузите снимок кривых.</p>
+      <div class="assistant-examples" aria-label="Примеры вопросов">
+        <button type="button" data-curve-question="Как изменилась ставка на тридцать лет?">Ставка на 30 лет</button>
+        <button type="button" data-curve-question="Объясни выбранный сценарий кривой.">Объяснить сценарий</button>
+        <button type="button" data-curve-question="Что означают поля CSV кривых?">Что находится в CSV?</button>
+      </div>
+      <div id="assistant-messages" class="assistant-messages" role="log" aria-label="Переписка с помощником" aria-live="polite">
+        <p class="muted assistant-welcome">Выберите сценарий выше и задайте вопрос. Ответы привязаны к дате снимка, а не к сегодняшнему рынку.</p>
+      </div>
+      <form id="assistant-form">
+        <label for="assistant-question">Ваш вопрос о кривых</label>
+        <textarea id="assistant-question" rows="3" minlength="3" maxlength="2000" required placeholder="Например: чем стрессовая кривая отличается от базовой?"></textarea>
+        <div class="assistant-actions"><span id="assistant-state" role="status"></span><button id="assistant-send" type="submit" disabled>Спросить</button></div>
+      </form>
+    </section>
+
     <section aria-labelledby="risk-title">
       <h2 id="risk-title">Процентный риск портфеля</h2>
       <p id="risk-empty" class="muted">Результатов пока нет</p>
@@ -92,5 +114,6 @@
     </section>
   </main>
   <script src="/app.js"></script>
+  <script src="/assistant.js"></script>
 </body>
 </html>
