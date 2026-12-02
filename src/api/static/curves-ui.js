@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id), API='/api/v1';
 let snapshot=null, imported=null, csvText=null, series={}, scenarios=[], busy=false;
-const colors=['#174b70','#d97706','#0d9488','#9333ea','#dc2626','#64748b','#65a30d','#db2777'];
+const colors=['#009ee3','#25364c','#8b65cc','#1aa58e','#e48c49','#c55d80','#71869a','#a7b65b'];
 async function req(path,opts={}){const r=await fetch(API+path,opts);if(!r.ok){const b=await r.json().catch(()=>({}));throw Error(typeof b.detail==='string'?b.detail:JSON.stringify(b.detail||r.status));}return r.json();}
 function status(s,error=false){$('status').textContent=s;$('status').classList.toggle('error',error)}
 async function run(fn){if(busy)return;busy=true;document.querySelectorAll('main button').forEach(b=>b.disabled=true);status('Выполняется…');try{await fn();status('Готово')}catch(e){status(e.message,true)}finally{busy=false;document.querySelectorAll('main button').forEach(b=>b.disabled=false);document.dispatchEvent(new Event('curve-context-changed'))}}

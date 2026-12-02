@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
+from fastapi.responses import RedirectResponse
 from db.engine import init_db
 from api.routers import (
     curves,
@@ -38,6 +39,12 @@ app.include_router(results.router, prefix="/api/v1")
 app.include_router(exports.router, prefix="/api/v1")
 app.include_router(curve_ui.router, prefix="/api/v1")
 app.include_router(assistant.router, prefix="/api/v1")
+
+
+@app.get("/", include_in_schema=False)
+@app.get("/index.html", include_in_schema=False)
+def home():
+    return RedirectResponse("/curves-ui.html")
 
 # Подключается последним: иначе перехватит пути API
 app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")

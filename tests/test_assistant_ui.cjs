@@ -17,12 +17,11 @@ class Element {
   focus() {}
 }
 
-async function check(drawer = false) {
+async function check() {
   const elements = new Map();
   const events = {};
   const document = {
     getElementById(id) {
-      if (!drawer && ['assistant-scenario','assistant-dialog','assistant-toggle','assistant-close'].includes(id)) return null;
       if (!elements.has(id)) elements.set(id, new Element()); return elements.get(id);
     },
     createElement() { return new Element(); },
@@ -30,10 +29,8 @@ async function check(drawer = false) {
     addEventListener(name, handler) { events[name] = handler; },
   };
   const find = document.getElementById.bind(document);
-  find('scenario').options = [{ dataset: { code: 'steepener' }, textContent: 'Steepener' }];
-  find('scenario').selectedIndex = 0;
   const state = { document, snapshot: null, setTimeout, clearTimeout, AbortController };
-  if (drawer) state.getCurveAssistantContext = () => state.snapshot ? {
+  state.getCurveAssistantContext = () => state.snapshot ? {
     snapshot_id: state.snapshot.id, trade_date: state.snapshot.trade_date,
     scenario_code: 'steepener', name: 'Steepener', scenario_options: [{code: 'steepener', name: 'Steepener'}],
   } : null;
@@ -52,7 +49,7 @@ async function check(drawer = false) {
   events['curve-context-changed']();
   assert.equal(find('assistant-send').disabled, false);
   assert.match(find('assistant-context').textContent, /31.08.2026/);
-  if (drawer) {
+  {
     assert.equal(find('assistant-dialog').open, undefined);
     find('assistant-toggle').handlers.click();
     assert.equal(find('assistant-dialog').open, true);
@@ -75,11 +72,11 @@ async function check(drawer = false) {
   assert.equal(find('assistant-send').disabled, false);
   find('assistant-clear').handlers.click();
   assert.equal(find('assistant-messages').children.length, 0);
-  if (drawer) {
+  {
     state.snapshot = null;
     events['curve-context-changed']();
     assert.equal(find('assistant-send').disabled, true);
   }
   console.log('Assistant UI smoke OK: context, request, evidence, safe text, errors, clear');
 }
-(async () => { await check(false); await check(true); })().catch(error => { console.error(error); process.exitCode = 1; });
+check().catch(error => { console.error(error); process.exitCode = 1; });

@@ -49,10 +49,23 @@ class ApiTests(unittest.TestCase):
             return self.client.post("/api/v1/curves/calculate")
 
     def test_page_is_served(self):
-        for path, text in (("/", "Рассчитать MOEX"), ("/app.js", "/curves/calculate")):
+        for path, text in (("/", "Построить кривые"), ("/index.html", "assistant-toggle"),
+                           ("/curves-ui.html", "assistant-dialog"),
+                           ("/curves-ui.js", "/curves/calculate"),
+                           ("/assistant.js", "/assistant/ask")):
             response = self.client.get(path)
             self.assertEqual(response.status_code, 200)
             self.assertIn(text, response.text)
+
+    def test_only_editor_frontend_remains(self):
+        response = self.client.get("/", follow_redirects=False)
+        self.assertEqual(response.status_code, 307)
+        self.assertEqual(response.headers["location"], "/curves-ui.html")
+        for path in ("/app.js", "/style.css"):
+            self.assertEqual(self.client.get(path).status_code, 404)
+        page = self.client.get("/").text
+        self.assertNotIn("Исходный интерфейс и риск портфеля", page)
+        self.assertNotIn("Процентный риск портфеля", page)
 
     def test_no_curves_yet(self):
         self.assertEqual(self.client.get("/api/v1/curves/latest").status_code, 404)

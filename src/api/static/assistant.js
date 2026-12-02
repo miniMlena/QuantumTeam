@@ -12,12 +12,7 @@
     if (typeof globalThis.getCurveAssistantContext === "function") {
       return globalThis.getCurveAssistantContext();
     }
-    const select = find("scenario");
-    const option = select.options[select.selectedIndex];
-    return snapshot && option ? {
-      snapshot_id: snapshot.id, trade_date: snapshot.trade_date,
-      scenario_code: option.dataset.code, name: option.textContent,
-    } : null;
+    return null;
   }
 
   function refresh() {
